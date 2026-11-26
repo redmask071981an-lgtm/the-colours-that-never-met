@@ -1,0 +1,4064 @@
+
+/* =========================================
+   THE COLOURS THAT NEVER MET
+   CINEMATIC WEBSITE — UPDATED VERSION
+========================================= */
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #020205;
+    color: white;
+    font-family: Georgia, serif;
+
+    /* FIX: Allow conversation pages to scroll */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+body.page-transition {
+    opacity: 0;
+}
+
+/* =========================================
+   OPENING PAGE
+========================================= */
+
+.opening {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+    background: #020205;
+}
+
+#particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* RED LIGHT */
+
+.red-light {
+    position: absolute;
+    z-index: 0;
+    left: -12%;
+    top: 5%;
+    width: 65%;
+    height: 90%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(145, 0, 38, 0.52) 0%,
+        rgba(105, 0, 30, 0.32) 35%,
+        rgba(65, 0, 22, 0.13) 58%,
+        transparent 78%
+    );
+
+    filter: blur(45px);
+    animation: redPulse 7s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* BLUE LIGHT */
+
+.blue-light {
+    position: absolute;
+    z-index: 0;
+    right: -12%;
+    top: 5%;
+    width: 65%;
+    height: 90%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(25, 55, 175, 0.55) 0%,
+        rgba(15, 35, 125, 0.34) 35%,
+        rgba(8, 20, 75, 0.14) 58%,
+        transparent 78%
+    );
+
+    filter: blur(45px);
+    animation: bluePulse 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+/* DARK SPACE */
+
+.dark-centre {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(2, 2, 5, 0.96) 0%,
+        rgba(2, 2, 5, 0.82) 20%,
+        rgba(2, 2, 5, 0.35) 42%,
+        transparent 72%
+    );
+
+    pointer-events: none;
+}
+
+/* OPENING CONTENT */
+
+.content {
+    position: relative;
+    z-index: 3;
+    width: min(90%, 680px);
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    animation: reveal 2s ease both;
+}
+
+.eyebrow {
+    color: #aaa4b8;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+}
+
+.red-title {
+    color: #c52d50;
+    font-size: clamp(38px, 7vw, 76px);
+
+    text-shadow:
+        0 0 18px rgba(160, 0, 42, 0.35),
+        0 0 40px rgba(120, 0, 35, 0.18);
+}
+
+.main-title {
+    color: #e5e4ef;
+    font-size: clamp(30px, 5.5vw, 60px);
+    letter-spacing: 2px;
+}
+
+.divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 32px auto;
+    color: #aaa5d4;
+}
+
+.divider span {
+    width: 55px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #aaa5d4,
+        transparent
+    );
+}
+
+.subtitle {
+    color: #b7b4c2;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* BEGIN BUTTON */
+
+.begin-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 45px;
+    padding: 16px 27px;
+
+    border: 1px solid rgba(200, 190, 220, 0.4);
+    border-radius: 40px;
+
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: all 0.4s ease;
+}
+
+.begin-button:hover {
+    border-color: #b7a8ff;
+    box-shadow: 0 0 25px rgba(90, 80, 220, 0.25);
+    transform: translateY(-4px);
+}
+
+.arrow {
+    font-size: 19px;
+}
+
+/* FOOTER */
+
+footer {
+    position: absolute;
+    z-index: 4;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    padding: 0 35px;
+
+    color: #777487;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   MEMORY INTRODUCTION PAGE
+========================================= */
+
+.memory-screen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+    background: #020205;
+    color: #e5e4ef;
+}
+
+.memory-glow {
+    position: absolute;
+    z-index: 0;
+    top: 5%;
+    width: 65%;
+    height: 90%;
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.red-glow {
+    left: -15%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(145, 0, 38, 0.42),
+        rgba(75, 0, 25, 0.15) 45%,
+        transparent 75%
+    );
+}
+
+.blue-glow {
+    right: -15%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(25, 55, 175, 0.44),
+        rgba(10, 20, 75, 0.15) 45%,
+        transparent 75%
+    );
+}
+
+.memory-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 650px);
+    padding: 30px 20px;
+    text-align: center;
+    animation: reveal 1.8s ease both;
+}
+
+.memory-number {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #c52d50;
+    margin-bottom: 22px;
+}
+
+.memory-date {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #88849a;
+    margin-bottom: 25px;
+}
+
+.memory-content h1 {
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: normal;
+    color: #e5e4ef;
+}
+
+.memory-divider {
+    margin: 30px 0;
+    color: #aaa5d4;
+    font-size: 20px;
+}
+
+.memory-text {
+    color: #b7b4c2;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 2.1;
+    letter-spacing: 0.5px;
+}
+
+.memory-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 45px;
+    padding: 15px 30px;
+
+    border: 1px solid rgba(200, 190, 220, 0.4);
+    border-radius: 40px;
+
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.4s ease;
+}
+
+.memory-next:hover {
+    border-color: #b7a8ff;
+    box-shadow: 0 0 25px rgba(90, 80, 220, 0.25);
+    transform: translateY(-4px);
+}
+
+.memory-footer {
+    position: absolute;
+    z-index: 3;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    padding: 0 35px;
+
+    color: #777487;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   CONVERSATION PAGE
+========================================= */
+
+.conversation-page {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    padding: 60px 20px 80px;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(180, 0, 40, 0.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(20, 50, 180, 0.15),
+            transparent 35%
+        ),
+        #08080d;
+
+    color: white;
+}
+
+/* CONVERSATION HEADER */
+
+.memory-header,
+.conversation,
+.memory-explanation {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.memory-header {
+    text-align: center;
+}
+
+.memory-header h1 {
+    margin: 15px 0;
+}
+
+.memory-header p {
+    color: #e04b63;
+    letter-spacing: 4px;
+}
+
+.memory-header span {
+    color: #999;
+}
+
+/* MESSAGE BUBBLES */
+
+.message {
+    max-width: 75%;
+    padding: 18px 22px;
+    margin: 25px 0;
+    border-radius: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    animation: messageReveal 0.8s ease both;
+}
+
+.message span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+/* RED MASK */
+
+.red-message {
+    margin-right: auto;
+    background: rgba(150, 20, 45, 0.2);
+    border-left: 3px solid #e0445e;
+}
+
+/* RURI */
+
+.blue-message {
+    margin-left: auto;
+    background: rgba(35, 65, 160, 0.2);
+    border-right: 3px solid #527cff;
+}
+
+/* MEMORY EXPLANATION */
+
+.memory-explanation {
+    color: #c5c5ce;
+    line-height: 1.8;
+}
+
+.memory-explanation h2 {
+    margin-bottom: 12px;
+    font-size: 25px;
+    color: #e5e4ef;
+    font-weight: normal;
+}
+
+/* =========================================
+   BACK AND CONTINUE NAVIGATION
+========================================= */
+
+.memory-navigation {
+    position: relative;
+    z-index: 2;
+
+    max-width: 750px;
+    margin: 50px auto 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.back-button,
+.continue-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 130px;
+    padding: 14px 25px;
+
+    color: white;
+    text-decoration: none;
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    border: 1px solid rgba(200, 190, 220, 0.4);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.35s ease;
+}
+
+.back-button:hover {
+    border-color: #e0445e;
+    box-shadow: 0 0 20px rgba(180, 0, 40, 0.2);
+    transform: translateY(-3px);
+}
+
+.continue-button:hover {
+    border-color: #527cff;
+    box-shadow: 0 0 20px rgba(35, 65, 160, 0.3);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes redPulse {
+    from {
+        opacity: 0.75;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes bluePulse {
+    from {
+        opacity: 0.75;
+        transform: scale(1.06);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(0.92);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   MOBILE SUPPORT
+========================================= */
+
+@media (max-width: 600px) {
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .content {
+        width: 94%;
+        padding: 12px;
+    }
+
+    .red-light,
+    .blue-light {
+        width: 85%;
+    }
+
+    .divider span {
+        width: 40px;
+    }
+
+    footer,
+    .memory-footer {
+        padding: 0 15px;
+        font-size: 8px;
+    }
+
+    .memory-content {
+        width: 94%;
+        padding: 15px;
+    }
+
+    .memory-text {
+        font-size: 13px;
+    }
+
+    .conversation-page {
+        padding: 45px 16px 60px;
+    }
+
+    .memory-header,
+    .conversation,
+    .memory-explanation {
+        margin-bottom: 35px;
+    }
+
+    .message {
+        max-width: 90%;
+        padding: 15px 17px;
+        font-size: 14px;
+    }
+
+    .memory-explanation h2 {
+        font-size: 21px;
+    }
+
+    .memory-navigation {
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .back-button,
+    .continue-button {
+        min-width: 0;
+        flex: 1;
+        padding: 13px 12px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   REDUCE MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * ,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   MEMORY 02 — A PATH FORWARD
+   ADDITIONAL STYLES ONLY
+   Existing styles remain untouched.
+========================================== */
+
+body.memory-02 {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(145, 12, 43, 0.20),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(35, 65, 155, 0.20),
+            transparent 40%
+        ),
+        #08080d;
+
+    background-size: 150% 150%;
+    animation: memory02Background 14s ease-in-out infinite alternate;
+    overflow-x: hidden;
+}
+
+@keyframes memory02Background {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+/* MEMORY 02 HEADER */
+
+body.memory-02 .memory-header {
+    animation: memory02FadeDown 1.2s ease both;
+}
+
+/* MEMORY 02 MESSAGES */
+
+body.memory-02 .message {
+    opacity: 0;
+    animation: memory02MessageReveal 1s ease forwards;
+}
+
+body.memory-02 .blue-message {
+    animation-delay: 0.5s;
+    background: linear-gradient(
+        120deg,
+        rgba(20, 32, 76, 0.85),
+        rgba(13, 20, 48, 0.92)
+    );
+    border-right: 2px solid #477dff;
+}
+
+body.memory-02 .red-message {
+    animation-delay: 1.3s;
+    background: linear-gradient(
+        120deg,
+        rgba(83, 12, 30, 0.85),
+        rgba(43, 9, 22, 0.92)
+    );
+    border-left: 2px solid #ff365d;
+}
+
+/* MESSAGE ANIMATION */
+
+@keyframes memory02MessageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* HEADER ANIMATION */
+
+@keyframes memory02FadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MEMORY REFLECTION */
+
+body.memory-02 .memory-explanation {
+    animation: memory02ReflectionReveal 1.3s ease 2s both;
+}
+
+@keyframes memory02ReflectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NAVIGATION */
+
+body.memory-02 .memory-navigation {
+    animation: memory02ReflectionReveal 1.2s ease 2.5s both;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 650px) {
+    body.memory-02 .memory-header {
+        margin-bottom: 45px;
+    }
+
+    body.memory-02 .message {
+        width: 90%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    body.memory-02,
+    body.memory-02 * ,
+    body.memory-02 *::before,
+    body.memory-02 *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    body.memory-02 .message {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+/* =========================================
+   MEMORY 03 — THE MILK POWDER DEBATE
+   Cinematic midnight atmosphere
+   ========================================= */
+
+body.memory-03 .conversation-page {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(190, 35, 75, 0.20), transparent 42%),
+        radial-gradient(ellipse at 85% 65%, rgba(55, 75, 190, 0.22), transparent 45%),
+        linear-gradient(145deg, #080711, #10101e 55%, #070912);
+    background-size: 140% 140%;
+    animation: memory03Atmosphere 12s ease-in-out infinite alternate;
+}
+
+/* Soft cinematic light */
+
+body.memory-03 .conversation-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 25%, rgba(255,255,255,0.035), transparent 35%),
+        linear-gradient(180deg, transparent 65%, rgba(0,0,0,0.35));
+}
+
+/* Memory heading */
+
+body.memory-03 .memory-header {
+    animation: memory03Header 1.2s ease both;
+}
+
+body.memory-03 .memory-header > p {
+    color: #ff718c;
+    letter-spacing: 7px;
+    text-shadow: 0 0 18px rgba(255, 70, 110, 0.5);
+}
+
+body.memory-03 .memory-header h1 {
+    color: #f4efff;
+    text-shadow: 0 0 25px rgba(125, 110, 255, 0.22);
+    letter-spacing: 1px;
+}
+
+body.memory-03 .memory-header span {
+    color: #aaa7c5;
+    letter-spacing: 3px;
+}
+
+/* Conversation cards */
+
+body.memory-03 .message {
+    position: relative;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.memory-03 .blue-message {
+    background: linear-gradient(
+        135deg,
+        rgba(49, 75, 170, 0.24),
+        rgba(25, 35, 90, 0.30)
+    );
+    border-right: 2px solid #7892ff;
+    box-shadow: 0 8px 30px rgba(55, 85, 210, 0.10);
+    animation: memory03BlueReveal 1s ease both;
+}
+
+body.memory-03 .red-message {
+    background: linear-gradient(
+        135deg,
+        rgba(160, 35, 65, 0.25),
+        rgba(75, 15, 40, 0.30)
+    );
+    border-left: 2px solid #ff617f;
+    box-shadow: 0 8px 30px rgba(220, 40, 85, 0.10);
+    animation: memory03RedReveal 1s ease 0.3s both;
+}
+
+body.memory-03 .blue-message span {
+    color: #9eb0ff;
+    letter-spacing: 3px;
+}
+
+body.memory-03 .red-message span {
+    color: #ff91a5;
+    letter-spacing: 3px;
+}
+
+body.memory-03 .message p {
+    color: #f0efff;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Gentle hover effect */
+
+body.memory-03 .message:hover {
+    transform: translateY(-4px);
+}
+
+body.memory-03 .blue-message:hover {
+    box-shadow: 0 12px 35px rgba(75, 105, 255, 0.20);
+}
+
+body.memory-03 .red-message:hover {
+    box-shadow: 0 12px 35px rgba(255, 55, 100, 0.20);
+}
+
+/* Reflection section */
+
+body.memory-03 .memory-explanation {
+    padding: 30px;
+    border: 1px solid rgba(150, 145, 210, 0.14);
+    border-radius: 18px;
+    background: rgba(20, 20, 38, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    animation: memory03Reflection 1.2s ease 0.5s both;
+}
+
+body.memory-03 .memory-explanation h2 {
+    color: #e5dfff;
+    text-shadow: 0 0 15px rgba(130, 115, 255, 0.2);
+}
+
+body.memory-03 .memory-explanation p {
+    color: #c4c2d5;
+    margin-top: 14px;
+}
+
+/* Navigation */
+
+body.memory-03 .back-button,
+body.memory-03 .continue-button {
+    border: 1px solid rgba(165, 155, 220, 0.25);
+    background: rgba(30, 28, 55, 0.55);
+    transition: all 0.3s ease;
+}
+
+body.memory-03 .back-button:hover {
+    border-color: #ff718c;
+    box-shadow: 0 0 20px rgba(255, 75, 110, 0.18);
+}
+
+body.memory-03 .continue-button:hover {
+    border-color: #7892ff;
+    box-shadow: 0 0 20px rgba(100, 125, 255, 0.2);
+}
+
+/* Animations */
+
+@keyframes memory03Atmosphere {
+    from {
+        background-position: 0% 0%;
+    }
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes memory03Header {
+    from {
+        opacity: 0;
+        transform: translateY(-22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memory03BlueReveal {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes memory03RedReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes memory03Reflection {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    body.memory-03 .memory-explanation {
+        padding: 22px 18px;
+    }
+
+    body.memory-03 .memory-header h1 {
+        font-size: 30px;
+    }
+
+    body.memory-03 .message p {
+        font-size: 14px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body.memory-03 .conversation-page,
+    body.memory-03 .memory-header,
+    body.memory-03 .message,
+    body.memory-03 .memory-explanation {
+        animation: none;
+    }
+
+    body.memory-03 .message {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   MEMORY 04 — THE FIRST READER
+   Append-only styles
+========================================= */
+
+body.memory-04 .conversation-page {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(150, 20, 45, 0.25),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(30, 65, 150, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(145deg, #08080d, #10101c, #08080d);
+
+    background-size: 160% 160%;
+    animation: memory04Atmosphere 16s ease-in-out infinite alternate;
+    overflow: hidden;
+}
+
+/* Soft cinematic light */
+
+body.memory-04 .conversation-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.025) 50%,
+            transparent 80%
+        );
+
+    animation: memory04Light 10s ease-in-out infinite alternate;
+}
+
+/* Header entrance */
+
+body.memory-04 .memory-header {
+    animation: memory04Header 1.3s ease both;
+}
+
+body.memory-04 .memory-header h1 {
+    text-shadow:
+        0 0 15px rgba(100, 140, 255, 0.25),
+        0 0 35px rgba(180, 40, 70, 0.2);
+}
+
+/* Ruri's message */
+
+body.memory-04 .blue-message {
+    background: linear-gradient(
+        135deg,
+        rgba(25, 55, 110, 0.78),
+        rgba(15, 25, 55, 0.88)
+    );
+
+    border: 1px solid rgba(110, 155, 255, 0.3);
+
+    box-shadow:
+        0 0 25px rgba(55, 105, 220, 0.12),
+        inset 0 0 20px rgba(90, 130, 255, 0.04);
+
+    backdrop-filter: blur(12px);
+
+    animation: memory04BlueReveal 1.2s ease both;
+}
+
+/* Red Mask's message */
+
+body.memory-04 .red-message {
+    background: linear-gradient(
+        135deg,
+        rgba(105, 25, 40, 0.78),
+        rgba(45, 12, 25, 0.9)
+    );
+
+    border: 1px solid rgba(255, 100, 120, 0.28);
+
+    box-shadow:
+        0 0 25px rgba(200, 35, 65, 0.12),
+        inset 0 0 20px rgba(255, 70, 90, 0.04);
+
+    backdrop-filter: blur(12px);
+
+    animation: memory04RedReveal 1.2s ease both;
+    animation-delay: 0.35s;
+}
+
+/* Message hover */
+
+body.memory-04 .message {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+body.memory-04 .message:hover {
+    transform: translateY(-5px);
+}
+
+body.memory-04 .blue-message:hover {
+    box-shadow: 0 0 30px rgba(65, 125, 255, 0.25);
+}
+
+body.memory-04 .red-message:hover {
+    box-shadow: 0 0 30px rgba(255, 55, 85, 0.25);
+}
+
+/* Reflection section */
+
+body.memory-04 .memory-explanation {
+    background: rgba(15, 15, 25, 0.55);
+    border: 1px solid rgba(160, 150, 190, 0.12);
+
+    backdrop-filter: blur(14px);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+
+    animation: memory04Reflection 1.5s ease both;
+    animation-delay: 0.7s;
+}
+
+/* Navigation hover */
+
+body.memory-04 .memory-navigation a {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+body.memory-04 .memory-navigation a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px rgba(120, 100, 200, 0.2);
+}
+
+/* Animations */
+
+@keyframes memory04Atmosphere {
+    from {
+        background-position: 0% 30%;
+    }
+
+    to {
+        background-position: 100% 70%;
+    }
+}
+
+@keyframes memory04Light {
+    from {
+        opacity: 0.2;
+        transform: translateX(-3%);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translateX(3%);
+    }
+}
+
+@keyframes memory04Header {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memory04BlueReveal {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes memory04RedReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes memory04Reflection {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    body.memory-04 .memory-header h1 {
+        font-size: 2rem;
+    }
+
+    body.memory-04 .message {
+        max-width: 88%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body.memory-04 .conversation-page,
+    body.memory-04 .conversation-page::before,
+    body.memory-04 .memory-header,
+    body.memory-04 .message,
+    body.memory-04 .memory-explanation {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================
+   MEMORY 05 — LOVE BEYOND ROMANCE
+========================================= */
+
+body.memory-05 {
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(180, 20, 45, 0.15), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(30, 65, 180, 0.18), transparent 45%),
+        #050509;
+    color: #f2f0f5;
+}
+
+.memory05-container {
+    width: min(850px, 90%);
+    margin: 0 auto;
+    padding: 100px 0 60px;
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+.memory05-header {
+    text-align: center;
+    margin-bottom: 85px;
+    animation: memory05-header-appear 1.2s ease both;
+}
+
+.memory05-number {
+    color: #d94a61;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.memory05-header h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 30px rgba(190, 35, 65, 0.25);
+}
+
+.memory05-date {
+    color: #777b9c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 22px;
+}
+
+.memory05-line {
+    width: 90px;
+    height: 1px;
+    margin: 35px auto 0;
+    background: linear-gradient(90deg, transparent, #bd405d, #536bb9, transparent);
+    animation: memory05-line-expand 1.5s ease both;
+}
+
+/* CONVERSATION */
+
+.memory05-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.memory05-message {
+    max-width: 75%;
+    padding: 25px 30px;
+    border-radius: 12px;
+    opacity: 0;
+    animation: memory05-message-appear 1s ease forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memory05-message:hover {
+    transform: translateY(-5px);
+}
+
+.memory05-message.ruri {
+    align-self: flex-start;
+    background: rgba(40, 65, 140, 0.16);
+    border-left: 2px solid #627ed1;
+    animation-delay: 0.4s;
+}
+
+.memory05-message.redmask {
+    align-self: flex-end;
+    text-align: right;
+    background: rgba(150, 35, 55, 0.15);
+    border-right: 2px solid #c64a62;
+    animation-delay: 0.8s;
+}
+
+.memory05-message.ruri:hover {
+    box-shadow: 0 0 25px rgba(75, 105, 200, 0.15);
+}
+
+.memory05-message.redmask:hover {
+    box-shadow: 0 0 25px rgba(190, 50, 75, 0.15);
+}
+
+.memory05-sender {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+    color: #8d9bd1;
+}
+
+.memory05-message.redmask .memory05-sender {
+    color: #df7184;
+}
+
+.memory05-message p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+    color: #e8e6ee;
+}
+
+/* REFLECTION */
+
+.memory05-reflection {
+    margin: 100px auto 90px;
+    max-width: 650px;
+    text-align: center;
+    opacity: 0;
+    animation: memory05-reflection-appear 1.5s ease forwards;
+    animation-delay: 1.3s;
+}
+
+.memory05-label {
+    display: block;
+    color: #bd7188;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.memory05-reflection p {
+    color: #b9b7c5;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+/* NAVIGATION */
+
+.memory05-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 25px;
+    margin-top: 50px;
+}
+
+.memory05-navigation a {
+    color: #9295b0;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.memory05-navigation a:hover {
+    color: #e16b82;
+}
+
+/* ANIMATIONS */
+
+@keyframes memory05-header-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memory05-line-expand {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 90px;
+        opacity: 1;
+    }
+}
+
+@keyframes memory05-message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memory05-reflection-appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .memory05-container {
+        padding-top: 65px;
+    }
+
+    .memory05-header {
+        margin-bottom: 60px;
+    }
+
+    .memory05-message {
+        max-width: 90%;
+        padding: 20px;
+    }
+
+    
+    .memory05-message p {
+        font-size: 15px;
+    }
+
+    .memory05-reflection {
+        margin: 75px auto;
+    }
+
+    .memory05-reflection p {
+        font-size: 14px;
+    }
+
+    .memory05-navigation a {
+        font-size: 11px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .memory05-container *,
+    .memory05-container *::before,
+    .memory05-container *::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+    }
+}
+
+
+/* ==========================================================
+   MEMORY 06 — THE BEAUTIFUL VOICE
+   CINEMATIC ANIMATION + NAVIGATION
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. PAGE FOUNDATION
+---------------------------------------------------------- */
+
+.memory06-page {
+    --m06-bg: #101116;
+    --m06-text: #f0edf4;
+    --m06-gold: #c4a17d;
+    --m06-green: #263b35;
+    --m06-purple: #292936;
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #1d1b27 0%,
+            #101116 65%
+        );
+
+    color: var(--m06-text);
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.memory06-page *,
+.memory06-page *::before,
+.memory06-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ----------------------------------------------------------
+   02. ANIMATION LAYERS
+---------------------------------------------------------- */
+
+.memory06-page .m06-petal-layer,
+.memory06-page .m06-particle-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.memory06-page .m06-petal-layer {
+    perspective: 800px;
+}
+
+.memory06-page .m06-particle-layer {
+    z-index: 0;
+}
+
+
+/* ----------------------------------------------------------
+   03. NATURAL FALLING RED FLOWER PETALS
+---------------------------------------------------------- */
+
+.memory06-page .m06-petal {
+    position: absolute;
+    top: -12%;
+    display: block;
+
+    width: 12px;
+    height: 20px;
+
+    border-radius: 90% 10% 85% 15%;
+
+    background: linear-gradient(
+        145deg,
+        #ffb1bb 0%,
+        #e95c72 42%,
+        #a91f42 100%
+    );
+
+    box-shadow:
+        0 0 8px #ed637755,
+        inset 1px 1px 3px #ffffff55;
+
+    opacity: 0;
+    transform-origin: center center;
+
+    animation-name: m06-natural-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+    will-change: transform, top, opacity;
+}
+
+/* Individual positions and speeds */
+
+.memory06-page .p1 {
+    left: 4%;
+    width: 10px;
+    height: 17px;
+    animation-duration: 13s;
+    animation-delay: -4s;
+}
+
+.memory06-page .p2 {
+    left: 11%;
+    width: 15px;
+    height: 23px;
+    animation-duration: 18s;
+    animation-delay: -12s;
+}
+
+.memory06-page .p3 {
+    left: 19%;
+    width: 9px;
+    height: 15px;
+    animation-duration: 15s;
+    animation-delay: -7s;
+}
+
+.memory06-page .p4 {
+    left: 28%;
+    width: 13px;
+    height: 20px;
+    animation-duration: 21s;
+    animation-delay: -15s;
+}
+
+.memory06-page .p5 {
+    left: 36%;
+    width: 11px;
+    height: 18px;
+    animation-duration: 16s;
+    animation-delay: -2s;
+}
+
+.memory06-page .p6 {
+    left: 45%;
+    width: 16px;
+    height: 25px;
+    animation-duration: 19s;
+    animation-delay: -11s;
+}
+
+.memory06-page .p7 {
+    left: 54%;
+    width: 9px;
+    height: 15px;
+    animation-duration: 14s;
+    animation-delay: -8s;
+}
+
+.memory06-page .p8 {
+    left: 62%;
+    width: 14px;
+    height: 22px;
+    animation-duration: 22s;
+    animation-delay: -17s;
+}
+
+.memory06-page .p9 {
+    left: 70%;
+    width: 10px;
+    height: 17px;
+    animation-duration: 17s;
+    animation-delay: -5s;
+}
+
+.memory06-page .p10 {
+    left: 78%;
+    width: 15px;
+    height: 23px;
+    animation-duration: 20s;
+    animation-delay: -13s;
+}
+
+.memory06-page .p11 {
+    left: 86%;
+    width: 10px;
+    height: 16px;
+    animation-duration: 15s;
+    animation-delay: -3s;
+}
+
+.memory06-page .p12 {
+    left: 95%;
+    width: 13px;
+    height: 20px;
+    animation-duration: 19s;
+    animation-delay: -10s;
+}
+
+.memory06-page .p13 {
+    left: 15%;
+    width: 7px;
+    height: 12px;
+    animation-duration: 24s;
+    animation-delay: -20s;
+}
+
+.memory06-page .p14 {
+    left: 40%;
+    width: 8px;
+    height: 14px;
+    animation-duration: 23s;
+    animation-delay: -16s;
+}
+
+.memory06-page .p15 {
+    left: 74%;
+    width: 8px;
+    height: 13px;
+    animation-duration: 25s;
+    animation-delay: -19s;
+}
+
+.memory06-page .p16 {
+    left: 91%;
+    width: 7px;
+    height: 12px;
+    animation-duration: 22s;
+    animation-delay: -6s;
+}
+
+
+/* Falling, rotating and drifting */
+
+@keyframes m06-natural-fall {
+
+    0% {
+        top: -12%;
+        opacity: 0;
+        transform:
+            translate3d(0, 0, 0)
+            rotateX(0deg)
+            rotateY(0deg)
+            rotateZ(0deg);
+    }
+
+    8% {
+        opacity: 0.85;
+    }
+
+    25% {
+        transform:
+            translate3d(35px, 25vh, 0)
+            rotateX(120deg)
+            rotateY(90deg)
+            rotateZ(100deg);
+    }
+
+    50% {
+        transform:
+            translate3d(-35px, 50vh, 0)
+            rotateX(240deg)
+            rotateY(180deg)
+            rotateZ(240deg);
+    }
+
+    75% {
+        transform:
+            translate3d(25px, 75vh, 0)
+            rotateX(360deg)
+            rotateY(270deg)
+            rotateZ(360deg);
+
+            translate3d(45px, 75vh, 0)
+            rotateX(350deg)
+            rotateY(270deg)
+            rotateZ(360deg);
+    }
+
+    92% {
+        opacity: 0.7;
+    }
+
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform:
+            translate3d(-25px, 0, 0)
+            rotateX(450deg)
+            rotateY(360deg)
+            rotateZ(520deg);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   04. BLUE PARTICLES — LEFT SIDE
+---------------------------------------------------------- */
+
+.memory06-page .m06-particle {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+
+    animation:
+        m06-particle-float
+        var(--particle-speed, 7s)
+        ease-in-out infinite alternate;
+
+    will-change: transform, opacity;
+}
+
+.memory06-page .m06-particle.blue {
+    background: #72caff;
+
+    box-shadow:
+        0 0 6px #4caeff,
+        0 0 15px #228cff,
+        0 0 28px #228cff77;
+}
+
+.memory06-page .b1 {
+    left: 3%;
+    top: 15%;
+    width: 5px;
+    height: 5px;
+    --particle-speed: 6s;
+}
+
+.memory06-page .b2 {
+    left: 8%;
+    top: 35%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 8s;
+}
+
+.memory06-page .b3 {
+    left: 14%;
+    top: 55%;
+    width: 6px;
+    height: 6px;
+    --particle-speed: 9s;
+}
+
+.memory06-page .b4 {
+    left: 4%;
+    top: 75%;
+    width: 4px;
+    height: 4px;
+    --particle-speed: 7s;
+}
+
+.memory06-page .b5 {
+    left: 18%;
+    top: 23%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 10s;
+}
+
+.memory06-page .b6 {
+    left: 10%;
+    top: 88%;
+    width: 5px;
+    height: 5px;
+    --particle-speed: 8s;
+}
+
+.memory06-page .b7 {
+    left: 22%;
+    top: 68%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 6s;
+}
+
+.memory06-page .b8 {
+    left: 2%;
+    top: 48%;
+    width: 4px;
+    height: 4px;
+    --particle-speed: 11s;
+}
+
+
+/* ----------------------------------------------------------
+   05. RED PARTICLES — RIGHT SIDE
+---------------------------------------------------------- */
+
+.memory06-page .m06-particle.red {
+    background: #ff5b70;
+
+    box-shadow:
+        0 0 6px #ff536c,
+        0 0 15px #ed264d,
+        0 0 28px #ed264d77;
+}
+
+.memory06-page .r1 {
+    right: 3%;
+    top: 12%;
+    width: 5px;
+    height: 5px;
+    --particle-speed: 7s;
+}
+
+.memory06-page .r2 {
+    right: 9%;
+    top: 32%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 9s;
+}
+
+.memory06-page .r3 {
+    right: 15%;
+    top: 53%;
+    width: 6px;
+    height: 6px;
+    --particle-speed: 8s;
+}
+
+.memory06-page .r4 {
+    right: 4%;
+    top: 74%;
+    width: 4px;
+    height: 4px;
+    --particle-speed: 6s;
+}
+
+.memory06-page .r5 {
+    right: 20%;
+    top: 21%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 10s;
+}
+
+.memory06-page .r6 {
+    right: 11%;
+    top: 87%;
+    width: 5px;
+    height: 5px;
+    --particle-speed: 8s;
+}
+
+.memory06-page .r7 {
+    right: 23%;
+    top: 65%;
+    width: 3px;
+    height: 3px;
+    --particle-speed: 7s;
+}
+
+.memory06-page .r8 {
+    right: 2%;
+    top: 45%;
+    width: 4px;
+    height: 4px;
+    --particle-speed: 11s;
+}
+
+
+/* Particle movement */
+
+@keyframes m06-particle-float {
+
+    0% {
+        transform: translate3d(-12px, 10px, 0) scale(0.7);
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate3d(14px, -18px, 0) scale(1.5);
+        opacity: 0.4;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   06. MAIN CONTAINER
+---------------------------------------------------------- */
+
+.memory06-page .memory06-container {
+    position: relative;
+    z-index: 1;
+
+    width: min(760px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 60px;
+}
+
+
+/* ----------------------------------------------------------
+   07. HEADER
+---------------------------------------------------------- */
+
+.memory06-page .memory06-header {
+    text-align: center;
+    padding: 65px 20px 65px;
+    animation: m06-fade-in 1.5s ease both;
+}
+
+.memory06-page .memory06-eyebrow {
+    color: var(--m06-gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.memory06-page .memory06-header h1 {
+    color: #f0edf4;
+    font-size: clamp(38px, 7vw, 64px);
+    font-weight: normal;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 24px 0 15px;
+}
+
+.memory06-page .memory06-date {
+    color: #aaaec7;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.memory06-page .memory06-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--m06-gold);
+    margin: 32px auto;
+}
+
+.memory06-page .memory06-description {
+    max-width: 440px;
+    margin: auto;
+    color: #b8b7c6;
+    font-size: 15px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+
+/* ----------------------------------------------------------
+   08. NAVIGATION — GO BACK / GO NEXT
+---------------------------------------------------------- */
+
+.memory06-page .memory-navigation {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    gap: 12px;
+
+    margin: 20px 0 55px;
+    padding: 14px 0;
+
+    border-top: 1px solid #ffffff16;
+    border-bottom: 1px solid #ffffff16;
+}
+
+.memory06-page .memory-navigation a {
+    display: inline-flex;
+    align-items: center;
+
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 42px;
+    padding: 11px 17px;
+
+    border-radius: 9px;
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.memory06-page .back-button {
+    color: #c7c8d7;
+    background: #252633;
+    border: 1px solid #48485c;
+}
+
+.memory06-page .continue-button {
+    color: #f0e3d1;
+    background: #283c34;
+    border: 1px solid #607e6c;
+}
+
+.memory06-page .memory-navigation a:hover {
+    transform: translateY(-3px);
+}
+
+.memory06-page .back-button:hover {
+    background: #343447;
+    box-shadow: 0 5px 20px #7777ff20;
+}
+
+.memory06-page .continue-button:hover {
+    background: #365547;
+    box-shadow: 0 5px 20px #70c99c22;
+}
+
+.memory06-page .memory-navigation a span:first-child {
+    font-size: 17px;
+}
+
+.memory06-page .m06-nav-label {
+    color: #a8a4b6;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.memory06-page .memory-navigation-bottom {
+    margin: 70px 0 20px;
+}
+
+
+/* ----------------------------------------------------------
+   09. CHAT STRUCTURE
+---------------------------------------------------------- */
+
+.memory06-page .memory06-chat {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.memory06-page .memory06-timestamp {
+    align-self: center;
+    width: 100%;
+
+    text-align: center;
+    color: var(--m06-gold);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+
+    margin: 42px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   10. CHAT MESSAGES
+---------------------------------------------------------- */
+
+.memory06-page .memory06-message {
+    position: relative;
+    display: block;
+
+    max-width: 83%;
+    min-width: 0;
+
+    padding: 17px 20px;
+
+    border-radius: 15px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    animation: m06-message-enter 0.8s ease both;
+}
+
+.memory06-page .memory06-message p {
+    margin: 7px 0;
+}
+
+.memory06-page .memory06-name {
+    display: block;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 9px;
+    opacity: 0.75;
+}
+
+.memory06-page .memory06-message.red-mask {
+    align-self: flex-end;
+
+    color: #f1f5f2;
+    background: var(--m06-green);
+
+    border: 1px solid #405e52;
+    border-bottom-right-radius: 4px;
+}
+
+.memory06-page .memory06-message.ruri {
+    align-self: flex-start;
+
+    color: #f0eff6;
+    background: var(--m06-purple);
+
+    border: 1px solid #424154;
+    border-bottom-left-radius: 4px;
+}
+
+.memory06-page .memory06-long-message {
+    max-width: 92%;
+}
+
+
+/* ----------------------------------------------------------
+   11. AUDIO CARDS
+---------------------------------------------------------- */
+
+.memory06-page .memory06-audio-card {
+    display: block;
+
+    width: min(78%, 440px);
+    min-width: 0;
+
+    padding: 17px 19px;
+
+    border-radius: 14px;
+
+    animation: m06-message-enter 0.9s ease both;
+}
+
+.memory06-page .memory06-audio-card.red-mask {
+    align-self: flex-end;
+
+    background: #1c302a;
+    border: 1px solid #426054;
+    border-right: 3px solid #76a18b;
+}
+
+.memory06-page .memory06-audio-card.ruri {
+    align-self: flex-start;
+
+    background: #242432;
+    border: 1px solid #49475d;
+    border-left: 3px solid #a59bc9;
+}
+
+.memory06-page .memory06-audio-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.memory06-page .memory06-audio-card audio {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: 38px;
+}
+
+.memory06-page .memory06-audio-time {
+    display: block;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+
+    color: #aaaab5;
+    margin-top: 10px;
+}
+
+
+/* ----------------------------------------------------------
+   12. KITCHEN COMPLIMENT
+---------------------------------------------------------- */
+
+.memory06-page .memory06-feature-caption {
+    width: min(85%, 530px);
+    align-self: center;
+
+    padding: 28px 25px;
+
+    text-align: center;
+
+    background: #1b1b24;
+    border: 1px solid #55483b;
+    border-radius: 14px;
+}
+
+.memory06-page .memory06-feature-caption span {
+    color: var(--m06-gold);
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.memory06-page .memory06-feature-caption p {
+    color: #e3c9aa;
+
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.7;
+
+    margin: 18px 0 0;
+}
+
+
+/* ----------------------------------------------------------
+   13. GOLD AND DIAMOND
+---------------------------------------------------------- */
+
+.memory06-page .memory06-voice-award {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.memory06-page .memory06-gold,
+.memory06-page .memory06-diamond {
+    min-width: 0;
+
+    padding: 30px 12px;
+    text-align: center;
+
+    border-radius: 14px;
+    background: #1c1c25;
+}
+
+.memory06-page .memory06-gold {
+    border: 1px solid #92713d;
+
+    box-shadow:
+        inset 0 0 30px #d5a64a0c,
+        0 0 15px #d5a64a0a;
+}
+
+.memory06-page .memory06-diamond {
+    border: 1px solid #5686a5;
+
+    box-shadow:
+        inset 0 0 30px #8dcfff0c,
+        0 0 15px #8dcfff0a;
+}
+
+
+/* ==========================================================
+   MEMORY 07 — THE THINGS I NEVER SAID
+   Complete standalone stylesheet
+========================================================== */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #090811;
+}
+
+body.memory07-page {
+  --m07-bg: #090811;
+  --m07-paper: #eee5e9;
+  --m07-muted: #a9a0ad;
+  --m07-pink: #d58ba9;
+  --m07-red: #bd3458;
+  --m07-blue: #7188d8;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--m07-paper);
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(128, 24, 54, .16), transparent 36%),
+    radial-gradient(ellipse at 95% 65%, rgba(43, 61, 135, .16), transparent 40%),
+    #090811;
+  font-family: Arial, sans-serif;
+}
+
+.memory07-page a {
+  color: inherit;
+}
+
+.memory07-page img,
+.memory07-page video {
+  max-width: 100%;
+}
+
+.memory07-page main,
+.memory07-page header,
+.memory07-page footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* BACKGROUND ATMOSPHERE */
+.memory07-page .m07-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.memory07-page .m07-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .13;
+}
+
+.memory07-page .m07-glow-red {
+  top: 10%;
+  left: -180px;
+  background: #a51d4b;
+}
+
+.memory07-page .m07-glow-blue {
+  right: -180px;
+  bottom: 5%;
+  background: #344caa;
+}
+
+.memory07-page .m07-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #f3c7d9;
+  box-shadow: 0 0 12px #e88eaf;
+  animation: m07-twinkle 4s ease-in-out infinite alternate;
+}
+
+.memory07-page .m07-star-one {
+  top: 18%;
+  left: 17%;
+}
+
+.memory07-page .m07-star-two {
+  top: 32%;
+  right: 22%;
+  animation-delay: 1s;
+}
+
+.memory07-page .m07-star-three {
+  top: 67%;
+  left: 12%;
+  animation-delay: 2s;
+}
+
+.memory07-page .m07-star-four {
+  top: 82%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+/* HEADER */
+.memory07-page .m07-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.memory07-page .m07-brand,
+.memory07-page .m07-back {
+  color: #e9dce4;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: .2em;
+  transition: color .3s ease;
+}
+
+.memory07-page .m07-brand:hover,
+.memory07-page .m07-back:hover {
+  color: var(--m07-pink);
+}
+
+.memory07-page .m07-header-label {
+  color: var(--m07-muted);
+  font-size: 9px;
+  letter-spacing: .3em;
+  text-align: center;
+}
+
+/* OPENING */
+.memory07-page .m07-opening {
+  min-height: 90vh;
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.memory07-page .m07-eyebrow {
+  margin: 0 0 22px;
+  color: var(--m07-pink);
+  font-size: 9px;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+}
+
+.memory07-page .m07-title {
+  margin: 0;
+  color: var(--m07-paper);
+  font-family: Georgia, serif;
+  font-size: clamp(54px, 8vw, 105px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+
+.memory07-page .m07-title em,
+.memory07-page .m07-section-heading h2 em,
+.memory07-page .m07-final-title em {
+  color: var(--m07-pink);
+  font-weight: 400;
+}
+
+.memory07-page .m07-opening-subtitle {
+  margin-top: 30px;
+  color: var(--m07-muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.memory07-page .m07-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 38px;
+  padding: 16px 25px;
+  border: 1px solid rgba(213,139,169,.45);
+  border-radius: 40px;
+  color: var(--m07-paper);
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: .18em;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+
+.memory07-page .m07-scroll:hover {
+  transform: translateY(-3px);
+  background: rgba(213,139,169,.1);
+  border-color: var(--m07-pink);
+}
+
+.memory07-page .m07-scroll i {
+  width: 23px;
+  height: 1px;
+  background: var(--m07-pink);
+  position: relative;
+}
+
+.memory07-page .m07-scroll i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--m07-pink);
+  border-right: 1px solid var(--m07-pink);
+  transform: rotate(45deg);
+}
+
+/* COMMON SECTIONS */
+.memory07-page .m07-section {
+  position: relative;
+  width: min(1050px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.memory07-page .m07-section-heading {
+  max-width: 720px;
+  margin-bottom: 55px;
+}
+
+.memory07-page .m07-section-heading h2 {
+  margin: 0;
+  color: var(--m07-paper);
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.memory07-page .m07-section-heading > p:last-child {
+  margin-top: 18px;
+  color: var(--m07-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* APOLOGIES */
+.memory07-page .m07-apologies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.memory07-page .m07-apologies > .m07-section-heading {
+  grid-column: 1 / -1;
+}
+
+.memory07-page .m07-apology {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  min-height: 220px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.025);
+  transition: border-color .3s, transform .3s, background .3s;
+}
+
+.memory07-page .m07-apology:hover {
+  transform: translateY(-5px);
+  border-color: rgba(213,139,169,.4);
+  background: rgba(255,255,255,.045);
+}
+
+.memory07-page .m07-apology-number {
+  color: var(--m07-pink);
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.memory07-page .m07-apology-label {
+  margin: 5px 0 14px;
+  color: var(--m07-pink);
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+
+.memory07-page .m07-apology-text {
+  color: #d4cbd2;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.memory07-page .m07-apology-symbol {
+  position: absolute;
+  right: 22px;
+  bottom: 15px;
+  color: rgba(213,139,169,.45);
+}
+
+/* PHOTOGRAPHS AND VIDEO */
+.memory07-page .m07-memory-section {
+  width: min(1120px, calc(100% - 36px));
+}
+
+.memory07-page .m07-hanging-stage {
+  position: relative;
+  min-height: 690px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 22px;
+  background: rgba(255,255,255,.018);
+}
+
+.memory07-page .m07-string-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.memory07-page .m07-string-shadow {
+  fill: none;
+  stroke: rgba(185,37,77,.13);
+  stroke-width: 7;
+  filter: blur(4px);
+}
+
+.memory07-page .m07-string-main {
+  fill: none;
+  stroke: #a72c50;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memory07-page .m07-string-rough {
+  fill: none;
+  stroke: #d04b6b;
+  stroke-width: .85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 2 11 3 6 2;
+  opacity: .8;
+  animation: m07-thread-tremble 5s ease-in-out infinite;
+}
+
+.memory07-page .m07-string-drop {
+  fill: none;
+  stroke: #b93459;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 5;
+}
+
+.memory07-page .m07-hanging-item {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  transform-origin: 50% 0;
+}
+
+.memory07-page .m07-photo-left {
+  top: 15%;
+  left: 8%;
+  width: 225px;
+  animation: m07-hang-left 6.5s ease-in-out infinite;
+}
+
+.memory07-page .m07-photo-right {
+  top: 19%;
+  right: 8%;
+  width: 225px;
+  animation: m07-hang-right 7.2s ease-in-out infinite;
+}
+
+.memory07-page .m07-video-hanger {
+  top: 44%;
+  left: 50%;
+  width: min(390px, 43%);
+  transform: translateX(-50%);
+  animation: m07-hang-video 6.8s ease-in-out infinite;
+}
+
+.memory07-page .m07-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #e8a0b9;
+  border-radius: 50%;
+  background: #8d2948;
+  box-shadow: 0 0 10px rgba(232,92,137,.7);
+  transform: translateX(-50%);
+}
+
+.memory07-page .m07-photo-paper {
+  padding: 9px 9px 18px;
+  background: #e9dfe4;
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
+
+.memory07-page .m07-photo-paper img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  background: #211d26;
+  color: #eee;
+  font-size: 12px;
+}
+
+.memory07-page .m07-photo-paper figcaption {
+  padding-top: 10px;
+  color: #51444d;
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+
+.memory07-page .m07-video-paper {
+  padding: 9px;
+  border: 1px solid rgba(220,180,205,.2);
+  background: #292432;
+  box-shadow: 0 18px 50px rgba(0,0,0,.5);
+}
+
+.memory07-page .m07-video-paper video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #17151b;
+  object-fit: contain;
+}
+
+.memory07-page .m07-video-paper figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 3px 2px;
+  color: #d9cbd5;
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+
+.memory07-page .m07-video-note {
+  color: #b8aab6;
+  font-size: 8px;
+  letter-spacing: .04em;
+}
+
+.memory07-page .m07-hanging-caption {
+  position: absolute;
+  right: 7%;
+  bottom: 18px;
+  color: #c5aebc;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.memory07-page .m07-media-note {
+  margin-top: 16px;
+  color: var(--m07-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* LAST TEXT CONVERSATION */
+.memory07-page .m07-chat-window {
+  padding: 35px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  background: rgba(255,255,255,.025);
+}
+
+.memory07-page .m07-date-chip {
+  width: fit-content;
+  margin: 0 auto 28px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 30px;
+  color: var(--m07-muted);
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-align: center;
+}
+
+.memory07-page .m07-date-chip-next {
+  margin-top: 45px;
+}
+
+.memory07-page .m07-message {
+  width: fit-content;
+  max-width: 72%;
+  margin: 18px 0;
+  padding: 15px 19px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+}
+
+.memory07-page .m07-message header {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 9px;
+  font-size: 8px;
+  letter-spacing: .15em;
+}
+
+.memory07-page .m07-message header span {
+  color: #e9c2d1;
+}
+
+.memory07-page .m07-message header time {
+  color: #9d96a5;
+  white-space: nowrap;
+}
+
+.memory07-page .m07-message p {
+  margin: 5px 0 0;
+  color: #eee7ed;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.memory07-page .m07-red {
+  margin-right: auto;
+  background: rgba(159,45,76,.17);
+  border-color: rgba(199,71,109,.2);
+}
+
+.memory07-page .m07-blue {
+  margin-left: auto;
+  background: rgba(66,82,148,.2);
+  border-color: rgba(112,133,210,.2);
+}
+
+.memory07-page .m07-important-message {
+  color: var(--m07-pink) !important;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 30px) !important;
+  font-style: italic;
+}
+
+/* WHAT I KEPT INSIDE */
+.memory07-page .m07-heart-section {
+  min-height: 75vh;
+  min-height: 75svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-top: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.memory07-page .m07-heart-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(80vw, 700px);
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(139,38,75,.15), transparent 70%);
+  filter: blur(35px);
+  transform: translate(-50%, -50%);
+}
+
+.memory07-page .m07-heart-thought {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  color: #f0e4ec;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4.5vw, 54px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.memory07-page .m07-heart-thought span {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(2) {
+  color: var(--m07-pink);
+  font-style: italic;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(3) {
+  color: #d9d0df;
+  font-size: .88em;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(4) {
+  color: #e4b4c7;
+  font-size: .82em;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(5) {
+  color: #c991a7;
+  font-size: .9em;
+}
+
+.memory07-page .m07-heart-section.is-active .m07-heart-thought span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.memory07-page .m07-heart-section.is-active .m07-heart-thought span:nth-child(2) {
+  transition-delay: .2s;
+}
+
+.memory07-page .m07-heart-section.is-active .m07-heart-thought span:nth-child(3) {
+  transition-delay: .4s;
+}
+
+.memory07-page .m07-heart-section.is-active .m07-heart-thought span:nth-child(4) {
+  transition-delay: .6s;
+}
+
+.memory07-page .m07-heart-section.is-active .m07-heart-thought span:nth-child(5) {
+  transition-delay: .8s;
+}
+
+.memory07-page .m07-heart-note {
+  margin-top: 30px;
+  color: var(--m07-muted);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* END OF MEMORY */
+.memory07-page .m07-final {
+  min-height: 75vh;
+  min-height: 75svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.memory07-page .m07-final-thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100px;
+  background: linear-gradient(#a33a5c, transparent);
+}
+
+.memory07-page .m07-final-title {
+  margin: 0;
+  color: var(--m07-paper);
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.memory07-page .m07-final-copy {
+  max-width: 700px;
+  margin-top: 22px;
+  color: #c9bdc7;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.memory07-page .m07-signature {
+  margin-top: 24px;
+  color: var(--m07-pink);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.memory07-page .m07-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(213,139,169,.5);
+  color: #eadce5;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-decoration: none;
+  transition: color .3s ease, border-color .3s ease;
+}
+
+.memory07-page .m07-home-link:hover {
+  color: var(--m07-pink);
+  border-color: var(--m07-pink);
+}
+
+/* FOOTER */
+.memory07-page .m07-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1050px, calc(100% - 48px));
+  margin: auto;
+  padding: 25px 0 35px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--m07-muted);
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+
+/* SCROLL REVEAL */
+.memory07-page .m07-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.memory07-page .m07-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PHOTO INTERACTION */
+.memory07-page .m07-hanging-item.is-touched {
+  animation: m07-photo-tap .8s ease;
+}
+
+/* ANIMATIONS */
+@keyframes m07-twinkle {
+  from {
+    opacity: .25;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes m07-thread-tremble {
+  0%, 100% {
+    opacity: .65;
+    stroke-width: .8;
+  }
+  50% {
+    opacity: 1;
+    stroke-width: 1.15;
+  }
+}
+
+@keyframes m07-hang-left {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+@keyframes m07-hang-right {
+  0%, 100% { transform: rotate(1.5deg); }
+  50% { transform: rotate(-1.5deg); }
+}
+
+@keyframes m07-hang-video {
+  0%, 100% {
+    transform: translateX(-50%) rotate(-.7deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(.7deg);
+  }
+}
+
+@keyframes m07-photo-tap {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -5deg; }
+  45% { rotate: 4deg; }
+  70% { rotate: -2deg; }
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+  .memory07-page .m07-photo-left {
+    left: 5%;
+    width: 195px;
+  }
+
+  .memory07-page .m07-photo-right {
+    right: 5%;
+    width: 195px;
+  }
+
+  .memory07-page .m07-video-hanger {
+    width: 45%;
+  }
+
+  .memory07-page .m07-photo-paper img {
+    height: 180px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .memory07-page .m07-header {
+    width: calc(100% - 30px);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .memory07-page .m07-header-label {
+    order: 3;
+    width: 100%;
+    text-align: left;
+  }
+
+  .memory07-page .m07-opening {
+    min-height: 78vh;
+    min-height: 78svh;
+    padding: 90px 18px;
+  }
+
+  .memory07-page .m07-section {
+    width: calc(100% - 34px);
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .memory07-page .m07-apologies {
+    grid-template-columns: 1fr;
+  }
+
+  .memory07-page .m07-apologies > .m07-section-heading {
+    grid-column: auto;
+  }
+
+  .memory07-page .m07-apology {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .memory07-page .m07-hanging-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 42px 14px;
+    min-height: 0;
+    padding: 65px 12px 30px;
+  }
+
+  .memory07-page .m07-string-art {
+    height: 100%;
+  }
+
+  .memory07-page .m07-hanging-item {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: min(100%, 220px);
+    justify-self: center;
+  }
+
+  .memory07-page .m07-photo-left {
+    grid-column: 1;
+    margin-top: 5px;
+  }
+
+  .memory07-page .m07-photo-right {
+    grid-column: 2;
+    margin-top: 45px;
+  }
+
+  .memory07-page .m07-video-hanger {
+    grid-column: 1 / -1;
+    width: min(100%, 420px);
+    margin-top: 10px;
+    transform: none;
+  }
+
+  .memory07-page .m07-photo-paper img {
+    height: 180px;
+  }
+
+  .memory07-page .m07-hanging-caption {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .memory07-page .m07-chat-window {
+    padding: 18px 12px;
+  }
+
+  .memory07-page .m07-message {
+    max-width: 92%;
+  }
+
+  .memory07-page .m07-heart-section {
+    min-height: 65vh;
+  }
+
+  .memory07-page .m07-heart-thought {
+    font-size: clamp(25px, 7vw, 42px);
+  }
+
+  .memory07-page .m07-footer {
+    width: calc(100% - 34px);
+    flex-wrap: wrap;
+    line-height: 1.8;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 420px) {
+  .memory07-page .m07-header-label {
+    display: none;
+  }
+
+  .memory07-page .m07-message {
+    max-width: 95%;
+    padding: 12px 13px;
+  }
+
+  .memory07-page .m07-message p {
+    font-size: 11px;
+  }
+
+  .memory07-page .m07-hanging-stage {
+    gap: 28px 8px;
+    padding-inline: 8px;
+  }
+
+  .memory07-page .m07-photo-paper {
+    padding: 7px 7px 10px;
+  }
+
+  .memory07-page .m07-photo-paper figcaption {
+    font-size: 7px;
+  }
+
+  .memory07-page .m07-video-paper figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .memory07-page .m07-video-note {
+    text-align: left;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .memory07-page *,
+  .memory07-page *::before,
+  .memory07-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .memory07-page .m07-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .memory07-page .m07-heart-thought span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* MEMORY 07 — RESTORE THE WORDS I KEPT INSIDE */
+
+.memory07-page .m07-heart-section {
+  min-height: 85vh;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.memory07-page .m07-heart-thought {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  max-width: 900px;
+  color: #eee4eb;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3.5vw, 39px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.memory07-page .m07-heart-thought span {
+  display: block;
+  opacity: 1 !important;
+  transform: none !important;
+  color: #e9dce5;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(2),
+.memory07-page .m07-heart-thought span:nth-child(5) {
+  color: #d58ba9;
+  font-style: italic;
+}
+
+.memory07-page .m07-heart-thought span:nth-child(3),
+.memory07-page .m07-heart-thought span:nth-child(4) {
+  color: #e6b5c8;
+}
+
+.memory07-page .m07-kept-words {
+  margin-top: 55px;
+  padding-left: 22px;
+  border-left: 1px solid #a83c60;
+  color: #cbbac7;
+  font-family: Georgia, serif;
+  font-size: clamp(16px, 2vw, 21px);
+  font-style: italic;
+  line-height: 2;
+}
+
+.memory07-page .m07-kept-words p {
+  margin: 0 0 12px;
+}
+
+.memory07-page .m07-heart-note {
+  margin-top: 35px;
+  color: #c5a5b7;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* MEMORY 07 — FINAL PAGE NAVIGATION BUTTON */
+
+.memory07-page .m07-next-page {
+    width: 100%;
+    margin-top: 75px;
+    padding-top: 35px;
+    border-top: 1px solid rgba(213, 139, 169, 0.18);
+    text-align: center;
+}
+
+.memory07-page .m07-next-page p {
+    margin-bottom: 28px;
+    color: #c7b5c2;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.memory07-page .m07-next-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 17px 27px;
+    border: 1px solid rgba(213, 139, 169, 0.45);
+    border-radius: 40px;
+    color: #e8c4d4;
+    background: rgba(213, 139, 169, 0.035);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.memory07-page .m07-next-button span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.memory07-page .m07-next-button:hover {
+    background: rgba(213, 139, 169, 0.12);
+    border-color: #d58ba9;
+    transform: translateY(-3px);
+}
+
+.memory07-page .m07-next-button:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   THE FINAL PAGE — RED MASK
+   Complete independent stylesheet
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #090810;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 10%,
+      #241321 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      #17101f 0%,
+      transparent 45%
+    ),
+    #090810;
+
+  color: #e9dce5;
+
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+/* MAIN PAGE */
+
+.final-page {
+  width: min(760px, 86%);
+  margin: 0 auto;
+  padding: 100px 0 65px;
+}
+
+/* OPENING */
+
+.opening {
+  min-height: 220px;
+  margin-bottom: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  color: #d58ba9;
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 90px;
+  margin: 25px 0;
+
+  background: linear-gradient(
+    transparent,
+    #b75b82,
+    transparent
+  );
+}
+
+.opening-note {
+  color: #a99aa8;
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* LETTER */
+
+.letter-to {
+  margin-bottom: 35px;
+
+  color: #d58ba9;
+
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.letter h1 {
+  margin-bottom: 65px;
+
+  color: #f0e4ec;
+
+  font-size: clamp(38px, 7vw, 62px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.letter h1 em {
+  display: block;
+  color: #dc91b0;
+  font-weight: 400;
+}
+
+/* LETTER CONTENT */
+
+.letter-text {
+  color: #c9bbc7;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.letter-text p {
+  margin-bottom: 30px;
+}
+
+/* FIVE LIVES QUOTE */
+
+.letter-text blockquote {
+  margin: 55px 0;
+  padding: 30px 35px;
+
+  border-left: 2px solid #a83c60;
+
+  background: rgba(213, 139, 169, 0.045);
+
+  color: #e0c6d3;
+
+  font-size: clamp(17px, 2.3vw, 22px);
+  font-style: italic;
+  line-height: 1.9;
+
+  white-space: pre-line;
+}
+
+.five-lives-ending {
+  margin: 65px 0 !important;
+
+  color: #eee1e9;
+
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.6;
+}
+
+.five-lives-ending em {
+  display: block;
+
+  color: #dc91b0;
+  font-size: 1.2em;
+}
+
+/* JAPANESE LOVE SYMBOL */
+
+.hidden-symbol {
+  margin: 35px 0 45px !important;
+
+  color: #d58ba9;
+
+  font-family: "Yu Mincho", "Noto Serif JP", serif;
+  font-size: 30px;
+
+  letter-spacing: 5px;
+  text-align: center;
+
+  opacity: 0.8;
+
+  animation: symbol-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes symbol-glow {
+  from {
+    opacity: 0.45;
+    text-shadow: 0 0 5px rgba(213, 139, 169, 0.1);
+  }
+
+  to {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(213, 139, 169, 0.4);
+  }
+}
+
+/* CONFESSION */
+
+.confession {
+  margin-top: 100px;
+  padding: 55px 35px;
+
+  border: 1px solid rgba(213, 139, 169, 0.27);
+
+  background: linear-gradient(
+    145deg,
+    rgba(213, 139, 169, 0.08),
+    rgba(15, 13, 25, 0.35)
+  );
+
+  text-align: center;
+}
+
+.confession h2 {
+  margin: 35px 0 25px;
+
+  color: #f0e4ec;
+
+  font-size: clamp(30px, 5vw, 49px);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.confession h2 em {
+  display: block;
+  color: #dc91b0;
+}
+
+.confession-note {
+  max-width: 560px;
+  margin: 0 auto;
+
+  color: #b9aab8;
+
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* ANSWER SECTION */
+
+.answer-section {
+  margin: 115px auto 90px;
+  text-align: center;
+}
+
+.answer-section > h2 {
+  max-width: 650px;
+  margin: 28px auto 45px;
+
+  color: #e9dce5;
+
+  font-size: clamp(25px, 4vw, 37px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ANSWER BUTTONS */
+
+.answer-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.answer-button {
+  min-width: 155px;
+  min-height: 52px;
+  padding: 14px 22px;
+
+  border: 1px solid #a8758e;
+  border-radius: 40px;
+
+  background: transparent;
+  color: #eadde6;
+
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.answer-button:hover {
+  transform: translateY(-3px);
+}
+
+.answer-button:focus-visible {
+  outline: 2px solid #e9b5cb;
+  outline-offset: 5px;
+}
+
+/* YES BUTTON */
+
+.yes-button {
+  border-color: #d58ba9;
+
+  background: rgba(213, 139, 169, 0.12);
+  color: #f0c5d7;
+}
+
+.yes-button:hover,
+.yes-button.selected {
+  transform: scale(1.08);
+
+  background: rgba(213, 139, 169, 0.22);
+
+  box-shadow: 0 0 25px rgba(213, 139, 169, 0.2);
+}
+
+.yes-button span {
+  margin-left: 8px;
+  font-size: 17px;
+}
+
+/* TIME BUTTON */
+
+.time-button:hover,
+.time-button.selected {
+  border-color: #b5a1cb;
+  background: rgba(181, 161, 203, 0.12);
+}
+
+/* NO BUTTON */
+
+.no-button:hover,
+.no-button.selected {
+  border-color: #bd879c;
+  background: rgba(189, 135, 156, 0.12);
+}
+
+/* RESPONSE PANEL */
+
+.response-panel {
+  max-width: 600px;
+  margin: 50px auto 0;
+  padding: 38px 28px;
+
+  border: 1px solid rgba(213, 139, 169, 0.25);
+
+  background: rgba(213, 139, 169, 0.055);
+
+  animation: response-appear 0.7s ease both;
+}
+
+.response-panel[hidden] {
+  display: none;
+}
+
+.response-heart {
+  margin-bottom: 15px;
+
+  color: #dc91b0;
+  font-size: 38px;
+}
+
+.response-panel h3 {
+  margin-bottom: 15px;
+
+  color: #e8c1d1;
+
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.response-panel p {
+  color: #c7b5c2;
+
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* RESPONSE ANIMATION */
+
+@keyframes response-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOOTER */
+
+.final-footer {
+  padding-top: 35px;
+
+  border-top: 1px solid rgba(213, 139, 169, 0.18);
+
+  text-align: center;
+  color: #9d8d9b;
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.final-footer span {
+  display: block;
+  margin-top: 20px;
+  color: #d58ba9;
+}
+
+.final-footer a {
+  display: inline-block;
+  margin-top: 30px;
+
+  color: #d6b1c3;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.final-footer a:hover {
+  color: #ffffff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .final-page {
+    width: 88%;
+    padding-top: 60px;
+  }
+
+  .opening {
+    margin-bottom: 75px;
+  }
+
+  .letter h1 {
+    font-size: 39px;
+  }
+
+  .letter-text {
+    font-size: 16px;
+  }
+
+  .letter-text blockquote {
+    padding: 22px;
+    font-size: 17px;
+  }
+
+  .confession {
+    padding: 40px 20px;
+  }
+
+  .answer-buttons {
+    flex-direction: column;
+  }
+
+  .answer-button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .answer-section {
+    margin-top: 85px;
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

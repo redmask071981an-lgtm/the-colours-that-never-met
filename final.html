@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090810">
+
+  <title>One Last Thing — Red Mask</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="final-page">
+
+    <header class="opening">
+      <p class="eyebrow">THE FINAL PAGE</p>
+      <div class="vertical-line"></div>
+      <p class="opening-note">
+        A letter I never knew how to say aloud.
+      </p>
+    </header>
+
+    <article class="letter">
+
+      <p class="letter-to">TO RURI,</p>
+
+      <h1>
+        There is one last thing
+        <em>I want you to know.</em>
+      </h1>
+
+      <div class="letter-text">
+
+        <p>Hey, Ruri.</p>
+
+        <p>
+          I don't know where our paths will go from here.
+          I don't know what the future has planned for either of us.
+          But before this page ends, I want to tell you something
+          that has been living quietly inside my heart.
+        </p>
+
+        <p>
+          Meeting you became one of those unexpected moments
+          that I never planned for, but will always remember.
+          Our conversations, our jokes, our drawings,
+          and even the little things stayed with me.
+        </p>
+
+        <p>
+          Sometimes I wonder what it would be like
+          if life gave me more than one chance to live.
+        </p>
+
+        <blockquote>
+I wish I could live five different lives instead of just one.
+
+In each life, I could be born in different towns,
+into different families.
+
+Each family could introduce me to different foods,
+experiences, and memories.
+
+I could grow up, pursue five different careers,
+and live five completely different lives
+and five completely different stories.
+
+And in every one of those lives,
+I could fall in love with the same person
+all over again, five different times.
+        </blockquote>
+
+        <p class="five-lives-ending">
+          And in every one of them...
+          <em>it's you, Ruri.</em>
+        </p>
+
+        <div class="hidden-symbol" aria-label="Ai, love">
+          愛
+        </div>
+
+        <p>
+          I don't know what you feel, and I don't want to assume.
+          I just wanted to be honest with you.
+        </p>
+
+        <p>
+          Whatever happens after this, I will be grateful
+          that our paths crossed.
+        </p>
+
+      </div>
+
+      <section class="confession">
+
+        <p class="eyebrow">WHAT MY HEART WANTS TO ASK</p>
+
+        <h2>
+          I love you, Ruri.
+          <em>Can I marry you?</em>
+        </h2>
+
+        <p class="confession-note">
+          I'm not asking you to decide your whole future right now.
+          I just wanted you to know how special you are to me.
+        </p>
+
+      </section>
+
+    </article>
+
+    <section class="answer-section">
+
+      <p class="eyebrow">YOUR ANSWER</p>
+
+      <h2 id="answer-heading">
+        Whatever your answer is,
+        I want to hear it from you.
+      </h2>
+
+      <div class="answer-buttons">
+
+        <button
+          type="button"
+          id="yes-button"
+          class="answer-button yes-button">
+          Yes <span>♡</span>
+        </button>
+
+        <button
+          type="button"
+          id="time-button"
+          class="answer-button time-button">
+          No, I need time
+        </button>
+
+        <button
+          type="button"
+          id="no-button"
+          class="answer-button no-button">
+          I don't feel the same
+        </button>
+
+      </div>
+
+      <div
+        id="response-panel"
+        class="response-panel"
+        hidden
+        aria-live="polite">
+
+        <div class="response-heart">♡</div>
+
+        <h3 id="response-title"></h3>
+
+        <p id="response-text"></p>
+
+      </div>
+
+    </section>
+
+    <footer class="final-footer">
+
+      <p>WITH HONESTY AND CARE</p>
+
+      <span>— RED MASK</span>
+
+      <a href="memory-07-conversation.html">
+        ← RETURN TO MEMORY 07
+      </a>
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    // =========================================
+    // FINAL PAGE — SINGLE EMAIL RESPONSE SYSTEM
+    // =========================================
+
+    const receiverEmail = "redmask071981an@gmail.com";
+
+    const yesButton = document.getElementById("yes-button");
+    const timeButton = document.getElementById("time-button");
+    const noButton = document.getElementById("no-button");
+
+    const heading = document.getElementById("answer-heading");
+    const panel = document.getElementById("response-panel");
+    const responseTitle = document.getElementById("response-title");
+    const responseText = document.getElementById("response-text");
+
+    const answerButtons = [
+      yesButton,
+      timeButton,
+      noButton
+    ];
+
+    let emailSending = false;
+
+    function displayResponse(
+      title,
+      message,
+      headingText,
+      selectedButton
+    ) {
+
+      heading.textContent = headingText;
+      responseTitle.textContent = title;
+      responseText.textContent = message;
+
+      panel.hidden = false;
+
+      answerButtons.forEach(function(button) {
+        button.classList.remove("selected");
+      });
+
+      selectedButton.classList.add("selected");
+
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+    async function sendAnswer(choice, details) {
+
+      if (emailSending) return;
+
+      emailSending = true;
+
+      answerButtons.forEach(function(button) {
+        button.disabled = true;
+      });
+
+      panel.hidden = false;
+
+      responseTitle.textContent = "Sending your answer...";
+      responseText.textContent = "Please wait a moment.";
+
+      try {
+
+        const response = await fetch(
+          "https://formsubmit.co/ajax/" + receiverEmail,
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+
+            body: JSON.stringify({
+
+              name: "Ruri",
+
+              _subject:
+                "A response to my letter — The Colours That Never Met",
+
+              _template: "table",
+
+              choice: choice,
+
+              message: details
+
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (
+          !response.ok ||
+          result.success === false ||
+          result.success === "false"
+        ) {
+          throw new Error(
+            result.message || "FormSubmit rejected the submission."
+          );
+        }
+
+        responseTitle.textContent = "Response submitted ♡";
+
+        responseText.textContent =
+          "Your response was submitted to FormSubmit. " +
+          "If this is the first submission, check your inbox " +
+          "and Spam folder for the activation email.";
+
+        console.log("FormSubmit response:", result);
+
+        // Keep buttons disabled to prevent duplicate submissions.
+
+      } catch (error) {
+
+        console.error("Email submission error:", error);
+
+        responseTitle.textContent =
+          "Your answer could not be sent.";
+
+        responseText.textContent =
+          "The email service could not accept the request. " +
+          "Please check your internet connection and try again.";
+
+        emailSending = false;
+
+        answerButtons.forEach(function(button) {
+          button.disabled = false;
+        });
+
+      }
+
+    }
+
+    // YES BUTTON
+
+    yesButton.addEventListener("click", function() {
+
+      displayResponse(
+        "You made my heart smile. ♡",
+
+        "Thank you for choosing this moment with me. " +
+        "I hope we can build something beautiful together, " +
+        "one step at a time.",
+
+        "I will remember this answer.",
+
+        yesButton
+      );
+
+      sendAnswer(
+        "YES",
+        "Ruri selected YES."
+      );
+
+    });
+
+    // NEED TIME BUTTON
+
+    timeButton.addEventListener("click", function() {
+
+      displayResponse(
+        "That's completely okay.",
+
+        "Take all the time you need, Ruri. " +
+        "I don't want you to feel pressured. " +
+        "Your feelings and your decision matter.",
+
+        "There is no rush. Take your time.",
+
+        timeButton
+      );
+
+      sendAnswer(
+        "NO, I NEED TIME",
+        "Ruri selected that she needs time."
+      );
+
+    });
+
+    // NO BUTTON
+
+    noButton.addEventListener("click", function() {
+
+      displayResponse(
+        "Thank you for being honest.",
+
+        "I respect your feelings, Ruri. " +
+        "Thank you for reading my letter and for all " +
+        "the memories we shared. I genuinely wish you happiness.",
+
+        "I understand, and I respect your answer.",
+
+        noButton
+      );
+
+      sendAnswer(
+        "I DON'T FEEL THE SAME",
+        "Ruri selected that she doesn't feel the same."
+      );
+
+    });
+
+  </script>
+
+</body>
+</html>
